@@ -1,231 +1,294 @@
 
 
-
-# Day 09 | Investigation Notes
-
-**Project:** 90 Days of SOC Tier 1 & Tier 2 Mastery  
-**Phase:** 01 Active Directory & Help Desk  
-**Exercise:** Failed and Successful Logon Investigation  
-**Status:** Hands-on complete  
-**Lab domain:** `corp.local`
-
-## Master Station Log
-
-| Field | Details |
-| --- | --- |
-| Day | 09/90 |
-| Investigation date | 2026-10-22 |
-| Investigation category | Identity and authentication |
-| Target account | `CORP\jsmith` |
-| Target endpoint | WIN11-CLIENT |
-| Evidence source | Windows Security log |
-| Investigation method | Manual event analysis and correlation |
-| Classification | Expected controlled lab activity |
-| Investigation status | Completed |
-| Incident remediation | Not required |
-| Total investigation duration | Not recorded |
-
-## Investigation Objective
-
-Investigate a controlled failed authentication followed by successful authentication for an existing Active Directory employee account.
-
-Determine whether the recorded events align with the expected lab activity by examining account identity, endpoint, timestamps, logon types, and authentication failure details.
-
-Preserve the existing Security log access restrictions and distinguish verified findings from unsupported security conclusions.
-
-## Systems and Evidence Sources
-
-| System or Source | Investigation Role |
-| --- | --- |
-| DC01 | Existing Active Directory domain controller |
-| WIN11-CLIENT | Authentication test endpoint |
-| `win11-client.corp.local` | Computer identified in the investigated events |
-| `CORP\jsmith` | Existing HumanResources employee account |
-| Windows Event Viewer | Event inspection and filtering |
-| Windows Security log | Primary authentication evidence |
-| Logon audit configuration | Success and Failure auditing verification |
-| Original Day 09 screenshots | Supporting investigation evidence |
-
-The employee account was provisioned during Day 08 and reused during this exercise.
-
-## Actions and Verified Results
-
-| Action | Verified Result |
-| --- | --- |
-| Test existing employee authentication | Successful sign-in observed |
-| Attempt Security log access as standard user | Access denied |
-| Access Security log through elevated administrator session | Access successful |
-| Verify logon auditing | Success and Failure enabled |
-| Filter Event ID 4625 | Four failed logon records displayed |
-| Inspect selected failed logon | Incorrect-password substatus identified |
-| Inspect unrelated Event ID 4624 | SYSTEM service logon identified |
-| Locate employee's successful logon | Cached interactive logon identified |
-| Correlate employee authentication events | Eight-second interval established |
-
-### Authentication Evidence Timeline
-
-All timestamps below are recorded local Windows event times.
-
-| Date and Time | Event ID | Account | Logon Type | Result |
-| --- | --- | --- | --- | --- |
-| 2026-10-22 03:29:46 | 4625 | `CORP\jsmith` | 2 | Failed interactive logon |
-| 2026-10-22 03:29:54 | 4624 | `CORP\jsmith` | 11 | Successful cached interactive logon |
-| 2026-10-22 03:49:44 | 4624 | `NT AUTHORITY\SYSTEM` | 5 | Successful service logon |
-
-The SYSTEM service logon was a separate investigation example and was excluded from the employee authentication correlation.
-
-### Significant Event Fields
-
-| Field | Recorded Value | Interpretation |
-| --- | --- | --- |
-| Failure status | `0xC000006D` | Logon failure |
-| Failure substatus | `0xC000006A` | Incorrect password |
-| Failed logon source | `127.0.0.1` | Local loopback address |
-| Failed logon type | `2` | Interactive |
-| Successful employee logon type | `11` | Cached interactive |
-| Successful employee logon ID | `0x1ACC865` | Recorded logon session identifier |
-| SYSTEM logon type | `5` | Service |
-| Correlation interval | 8 seconds | Difference between employee event timestamps |
-
-## Evidence References
-
-| Reference | Evidence File | Supports |
-| --- | --- | --- |
-| E01 | [Security log access denied](evidence/day-09-01-security-log-access-denied.png) | Security log access restriction |
-| E02 | [Filtered failed logons](evidence/day-09-02-filtered-failed-logons.png) | Four Event 4625 records |
-| E03 | [Event 4625 failure details](evidence/day-09-03-event-4625-failure-details.png) | Incorrect-password interactive logon failure |
-| E04 | [Event 4624 SYSTEM service logon](evidence/day-09-04-event-4624-system-service-logon.png) | Separate SYSTEM authentication context |
-| E05 | [Event 4624 jsmith cached logon](evidence/day-09-05-event-4624-jsmith-cached-logon.png) | Successful cached interactive authentication |
-
-The access-denied screenshot establishes the displayed restriction but does not independently identify the account or privilege level responsible.
-
-The account context comes from the documented lab activity.
-
-## Analyst Assessment
-
-### Observation
-
-Event ID 4625 recorded a failed interactive logon for `CORP\jsmith`.
-
-Eight seconds later, Event ID 4624 recorded successful cached interactive authentication for the same account on the same workstation.
-
-### Interpretation
-
-The failure substatus indicated an incorrect password.
-
-The successful event represented cached interactive authentication.
-
-The two events were consistent with the controlled authentication exercise.
-
-### Correlation
-
-The employee events were correlated using:
-
-- Account name and domain.
-- Endpoint identity.
-- Event timestamps.
-- Authentication results.
-- Logon types.
-- Failure status and substatus.
-
-The unrelated SYSTEM service logon was excluded because its account identity and authentication context differed from the target employee activity.
-
-### Initial Disposition
-
-Expected controlled lab activity.
-
-### Why
-
-The recorded authentication events aligned with the documented exercise.
-
-No supporting evidence established brute force, credential compromise, unauthorized access, or malicious authentication activity.
-
-The presence of a successful logon after a failed logon was not sufficient to establish an attack.
-
-## Actions and Changes
-
-| Action Category | Activity | Result |
-| --- | --- | --- |
-| Authentication testing | Controlled employee sign-in activity | Failed and successful events investigated |
-| Administrative access | Elevated session used for Security log inspection | Required log access obtained |
-| Audit configuration | Success and Failure logon auditing verified | Expected audit settings confirmed |
-| Read-only verification | Event filtering and event property inspection | Relevant authentication evidence identified |
-| Analytical action | Manual event correlation | Eight-second employee authentication sequence established |
-| Privilege modification | None | Standard user restrictions preserved |
-| Incident remediation | None | Not required |
-
-No additional account creation, password reset, account unlock, or employee offboarding was performed as part of this exercise.
-
-## Classification and Disposition
-
-| Field | Assessment |
-| --- | --- |
-| Activity classification | Authorized authentication exercise |
-| Investigated account | `CORP\jsmith` |
-| Authentication failure | Incorrect password |
-| Subsequent authentication | Successful cached interactive logon |
-| Confirmed malicious activity | None established |
-| Confirmed security incident | None |
-| Escalation required | No |
-| Remediation required | No |
-| Final disposition | Expected lab activity |
-| Investigation status | Completed for the planned scope |
-
-MITRE ATT&CK T1110 (Brute Force) and T1078 (Valid Accounts) remain relevant analytical considerations for future authentication investigations.
-
-Neither technique was established as adversary activity during Day 09.
-
-## Verification Gaps and Unknowns
-
-The following areas were not fully validated during Day 09:
-
-- Domain controller availability at the time of cached authentication.
-- DNS and domain connectivity at the time of the investigated events.
-- Domain controller Security log correlation.
-- Kerberos authentication activity.
-- Complete historical authentication activity for the employee account.
-- SIEM ingestion and detection validation.
-- Total elapsed investigation duration.
-
-Logon Type 11 alone does not establish a domain controller outage.
-
-The four filtered failed logon records do not establish a brute-force attack.
-
-The investigated authentication sequence does not independently establish the identity or intent of the person entering the credentials.
-
-## Handover Notes
-
-- Preserve the original Day 09 authentication screenshots.
-- Maintain the existing `CORP\jsmith` account configuration.
-- Preserve the standard user's Security log access restrictions.
-- Maintain the verified logon auditing configuration.
-- Treat the SYSTEM service logon as a separate authentication context.
-- Do not interpret cached interactive authentication as proof of infrastructure failure.
-- Do not classify the investigated authentication sequence as malicious without additional evidence.
-- Reuse the existing departmental employee accounts during subsequent exercises.
-
-Day 09 is complete for its approved investigation scope.
-
-No outstanding security incident requires escalation.
-
-## Next Action
+# Day 09 | Failed and Successful Logon Investigation
 
 **Project:** 90 Days of SOC Tier 1 & Tier 2 Mastery
 
+**Phase:** 01 Active Directory & Help Desk
+
+**Status:** Hands-on complete
+
+**Lab domain:** `corp.local`
+
+## Objective
+
+Investigate failed and successful Windows authentication events within the existing Active Directory home lab.
+
+Examine authentication failures, successful logons, Windows logon types, and Security log access restrictions.
+
+Correlate authentication events using recorded evidence and distinguish expected user activity from potentially suspicious behavior.
+
+## Lab Environment
+
+| Component | Configuration |
+| --- | --- |
+| Hypervisor | Proxmox VE |
+| Domain controller | DC01 |
+| Server OS | Windows Server 2022 |
+| Domain | `corp.local` |
+| Endpoint | WIN11-CLIENT |
+| Endpoint FQDN | `win11-client.corp.local` |
+| Client OS | Windows 11 |
+| Employee | John Smith |
+| Test account | `CORP\jsmith` |
+| Department | HumanResources |
+| Investigation tool | Windows Event Viewer |
+| Log source | Windows Security |
+| Logon auditing | Success and Failure |
+
+## Practical Work Performed
+
+### 1. Existing Employee Account
+
+Reused the John Smith employee account created during Day 08.
+
+- Username: `jsmith`
+- Domain: `CORP`
+- Department: HumanResources
+- Security group: `GG_HR_Users`
+
+No additional employee account was created.
+
+### 2. Windows Security Log Access
+
+Attempted to access the Windows Security log from a standard user session.
+
+Access was denied.
+
+Subsequently accessed the Security log through an elevated administrator session.
+
+**Verified results:**
+
+- Standard user access was restricted.
+- Elevated administrator access was successful.
+- Existing employee privilege restrictions were preserved.
+
+This demonstrated the distinction between authentication and authorization.
+
+### 3. Logon Auditing Verification
+
+Verified that successful and failed logon activity was being audited.
+
+| Audit Setting | Status |
+| --- | --- |
+| Logon Success | Enabled |
+| Logon Failure | Enabled |
+
+The verified auditing configuration supported the authentication investigation.
+
+### 4. Failed Logon Investigation
+
+Filtered the Windows Security log for Event ID 4625.
+
+Four failed logon records appeared in the filtered results.
+
+Selected one failed authentication event associated with `CORP\jsmith` for detailed analysis.
+
+| Event Field | Recorded Value |
+| --- | --- |
+| Event ID | 4625 |
+| Account | `CORP\jsmith` |
+| Computer | `win11-client.corp.local` |
+| Date | 2026-10-22 |
+| Local event time | 03:29:46 |
+| Logon type | 2 |
+| Status | `0xC000006D` |
+| Substatus | `0xC000006A` |
+| Source network address | `127.0.0.1` |
+
+**Interpretation:**
+
+- Logon Type 2 represents interactive authentication.
+- Status `0xC000006D` indicates a logon failure.
+- Substatus `0xC000006A` indicates an incorrect password.
+- `127.0.0.1` represents the local loopback address.
+
+The selected event was consistent with the controlled incorrect-password authentication exercise.
+
+### 5. SYSTEM Service Logon Investigation
+
+During the successful logon investigation, identified an unrelated Event ID 4624 belonging to the SYSTEM account.
+
+| Event Field | Recorded Value |
+| --- | --- |
+| Event ID | 4624 |
+| Account | `NT AUTHORITY\SYSTEM` |
+| Local event time | 03:49:44 |
+| Logon type | 5 |
+| Authentication context | Service logon |
+
+Logon Type 5 represents a service logon.
+
+This event was excluded from the employee authentication correlation because the account identity and authentication context were different.
+
+### 6. Successful Employee Logon Investigation
+
+Identified the successful authentication event associated with John Smith.
+
+| Event Field | Recorded Value |
+| --- | --- |
+| Event ID | 4624 |
+| Account | `CORP\jsmith` |
+| Computer | `win11-client.corp.local` |
+| Date | 2026-10-22 |
+| Local event time | 03:29:54 |
+| Logon type | 11 |
+| Logon ID | `0x1ACC865` |
+
+**Interpretation:**
+
+Logon Type 11 represents cached interactive authentication.
+
+The successful event belonged to the same employee account and workstation as the investigated failed authentication event.
+
+Cached interactive authentication alone does not establish that the domain controller was unavailable.
+
+### 7. Authentication Event Correlation
+
+Compared the failed and successful employee authentication events.
+
+| Field | Failed Logon | Successful Logon |
+| --- | --- | --- |
+| Event ID | 4625 | 4624 |
+| Account | `CORP\jsmith` | `CORP\jsmith` |
+| Endpoint | WIN11-CLIENT | WIN11-CLIENT |
+| Local event time | 03:29:46 | 03:29:54 |
+| Logon type | 2 | 11 |
+| Result | Failure | Success |
+| Context | Interactive | Cached interactive |
+
+**Correlation interval:** 8 seconds.
+
+The correlation was based on account identity, endpoint, timestamps, logon types, and authentication results.
+
+The eight-second interval represents the difference between the recorded event timestamps, not the total investigation duration.
+
+### 8. SOC Investigation Reasoning
+
+**Observation:** A failed interactive logon was followed eight seconds later by a successful cached interactive logon.
+
+**Interpretation:** The failed event indicated an incorrect password. The subsequent event indicated successful cached authentication.
+
+**Correlation:** Both events belonged to the same employee account and workstation.
+
+**Initial disposition:** Expected controlled lab activity.
+
+**Why:** The recorded events aligned with the documented authentication exercise. No supporting evidence established malicious activity.
+
+## Evidence
+
+All screenshots below were collected from my actual Active Directory home lab during Day 09.
+
+### Evidence 01: Windows Security Log Access Denied
+
+![Windows Security log access denied](evidence/day-09-01-security-log-access-denied.png)
+
+**Observation:** Windows displayed an access-denied message when access to the Security log was attempted.
+
+The screenshot establishes the displayed restriction. The standard user context comes from the documented lab activity.
+
+### Evidence 02: Filtered Failed Logon Events
+
+![Filtered Windows Event 4625 records](evidence/day-09-02-filtered-failed-logons.png)
+
+**Observation:** The filtered Windows Security log displayed four Event ID 4625 records.
+
+One specific employee authentication failure was selected for detailed investigation.
+
+### Evidence 03: Event 4625 Failure Details
+
+![Event 4625 incorrect password details](evidence/day-09-03-event-4625-failure-details.png)
+
+**Observation:** The selected event displayed `CORP\jsmith`, Logon Type 2, status `0xC000006D`, substatus `0xC000006A`, and source address `127.0.0.1`.
+
+The failure substatus indicated an incorrect password.
+
+### Evidence 04: Event 4624 SYSTEM Service Logon
+
+![Event 4624 SYSTEM service logon](evidence/day-09-04-event-4624-system-service-logon.png)
+
+**Observation:** The successful authentication event belonged to `NT AUTHORITY\SYSTEM` and used Logon Type 5.
+
+This was a separate service authentication event, not the target employee logon.
+
+### Evidence 05: Event 4624 John Smith Cached Interactive Logon
+
+![Event 4624 John Smith cached interactive logon](evidence/day-09-05-event-4624-jsmith-cached-logon.png)
+
+**Observation:** The successful authentication event belonged to `CORP\jsmith` and used Logon Type 11.
+
+The recorded event occurred eight seconds after the investigated failed logon.
+
+## SOC Analyst Relevance
+
+Authentication logs provide important evidence during identity-based security investigations.
+
+This exercise demonstrated practical skills in:
+
+- Windows Security log investigation.
+- Authentication event filtering.
+- Event ID 4624 and 4625 analysis.
+- Authentication failure code interpretation.
+- Windows logon type differentiation.
+- Account and endpoint correlation.
+- Authentication timeline reconstruction.
+- Authentication versus authorization.
+- Evidence-based investigation disposition.
+
+A successful authentication following a failed authentication may warrant investigation, but the sequence alone does not establish credential compromise.
+
+### MITRE ATT&CK Considerations
+
+| Technique | Investigation Relevance | Status |
+| --- | --- | --- |
+| T1110 - Brute Force | Repeated authentication failures | Not demonstrated |
+| T1078 - Valid Accounts | Unexpected successful authentication | No adversary activity established |
+
+These techniques represent investigation considerations, not confirmed attack detections.
+
+## Observations and Limitations
+
+**Observed:**
+
+- Standard user Security log access was restricted.
+- Elevated administrator access was successful.
+- Success and Failure logon auditing was verified.
+- Four failed logon records appeared in the filtered results.
+- An incorrect-password authentication failure was investigated.
+- Successful cached interactive authentication was identified.
+- The employee authentication events occurred eight seconds apart.
+- An unrelated SYSTEM service logon was distinguished from employee activity.
+
+**Not yet verified:**
+
+- Domain controller availability at the time of cached authentication.
+- DNS and domain connectivity health.
+- Domain controller authentication event correlation.
+- Kerberos authentication activity.
+- Complete historical authentication activity.
+- SIEM ingestion and detection validation.
+- Total elapsed investigation duration.
+
+No evidence established brute force, credential compromise, or unauthorized access.
+
+## Outcome
+
+Successfully completed the planned failed and successful logon investigation.
+
+Verified Security log access restrictions, reviewed authentication auditing, interpreted Windows authentication events, and correlated failed and successful logons for an existing Active Directory employee account.
+
+**Final disposition:** Expected controlled lab activity.
+
+**Confirmed security incident:** None.
+
+**Remediation required:** None.
+
+The exercise reinforced the importance of investigating authentication context rather than relying on event IDs alone.
+
+## Next Exercise
+
 **Day 10 | Password Resets & Account Unlocks**
 
-Continue with the approved account access restoration exercise using the existing Active Directory environment and employee accounts.
+Continue the approved Active Directory learning roadmap using the existing enterprise employee accounts.
 
-Perform the required pre-lab verification before beginning the next exercise.
-
-## Documentation Principle
-
-Record what was observed.
-
-Explain what the evidence supports.
-
-Separate verified findings from interpretations and unknowns.
-
-Never convert an authentication event into an attack conclusion without sufficient supporting evidence.
-
-*90 days. Real evidence. One connected journey.*
+Investigate password reset procedures, account lockout conditions, and appropriate account access restoration workflows.
