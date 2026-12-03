@@ -2,10 +2,15 @@
 # Day 09 | Investigation Notes
 
 **Project:** 90 Days of SOC Tier 1 & Tier 2 Mastery
+
 **Phase:** 01 Active Directory & Help Desk
+
 **Exercise:** Failed and Successful Logon Investigation
+
 **Status:** Hands-on complete
+
 **Domain:** `corp.local`
+
 **Investigation type:** Authentication event analysis and correlation
 
 ## 1. Investigation Objective
