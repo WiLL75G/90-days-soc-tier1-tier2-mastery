@@ -1,7 +1,7 @@
+
 # 90 Days of SOC Tier 1 and Tier 2 Mastery
 
 ### Building Practical SOC Analyst Skills Through Real Home Lab Investigations
-
 
 ## Project Overview
 
@@ -18,6 +18,28 @@ Each completed exercise is supported by technical documentation, genuine lab scr
 **Career direction:** Remote SOC Tier 1 Analyst, progressing toward Tier 2 investigations and Detection Engineering, including MSSP environments.
 
 This is an independent learning project, not a claim of professional SOC or MSSP employment experience.
+
+---
+
+## Project Progress
+
+| Metric | Current Status |
+|---|---|
+| Completed exercises | 11 of 90 |
+| Overall progress | 12.2% |
+| Current phase | Phase 01 |
+| Phase 01 progress | 11 of 20 |
+| Remaining exercises | 79 |
+| Latest completed exercise | Day 11 |
+| Next exercise | Day 12 |
+| Completed capstones | 0 of 7 |
+| Overall status | In progress |
+
+**Latest completed exercise:** Day 11 | Employee Offboarding & Account Disablement
+
+**Next exercise:** Day 12 | Troubleshoot Domain Login Failures
+
+**Next milestone:** Day 20 Service Desk Practical Capstone
 
 ---
 
@@ -43,15 +65,15 @@ To manage limited hardware resources, I run only the virtual machines and monito
 
 ## 90-Day Learning Roadmap
 
-| Phase | Days | Focus | Capstone |
-|---|---|---|---|
-| 01 | 01 to 20 | Active Directory and Help Desk | Day 20 |
-| 02 | 21 to 35 | Windows Endpoint Security | Day 35 |
-| 03 | 36 to 45 | Splunk Investigation Mastery | Day 45 |
-| 04 | 46 to 55 | Wazuh Monitoring and Rule Validation | Day 55 |
-| 05 | 56 to 70 | Joint SOC x DFIR Investigations | Day 70 |
-| 06 | 71 to 85 | Detection Engineering | Day 85 |
-| 07 | 86 to 90 | Operation CORP Final SOC Simulation | Day 90 |
+| Phase | Days | Focus | Capstone | Status |
+|---|---|---|---|---|
+| 01 | 01 to 20 | Active Directory and Help Desk | Day 20 | In progress |
+| 02 | 21 to 35 | Windows Endpoint Security | Day 35 | Not started |
+| 03 | 36 to 45 | Splunk Investigation Mastery | Day 45 | Not started |
+| 04 | 46 to 55 | Wazuh Monitoring and Rule Validation | Day 55 | Not started |
+| 05 | 56 to 70 | Joint SOC x DFIR Investigations | Day 70 | Not started |
+| 06 | 71 to 85 | Detection Engineering | Day 85 | Not started |
+| 07 | 86 to 90 | Operation CORP Final SOC Simulation | Day 90 | Not started |
 
 The roadmap preserves seven phases and seven practical capstones.
 
@@ -63,6 +85,8 @@ MSSP-related competencies are integrated into the existing exercises without ext
 
 **Days 01 to 20**
 
+**Progress:** 11 of 20 exercises completed (55%).
+
 Build practical knowledge of enterprise Windows identity administration and common Help Desk operations.
 
 Focus areas include:
@@ -72,27 +96,123 @@ Focus areas include:
 - Organizational units, users, and security groups
 - Password resets and account unlocks
 - Windows domain membership and authentication
+- Employee offboarding and account disablement
 - Group Policy
 - Shared folders and NTFS permissions
 - DNS and connectivity troubleshooting
 - Help Desk ticket simulations
 - Administrative verification and documentation
 
-**Capstone:** Day 20 Active Directory and Help Desk Practical Assessment.
+**Capstone:** Day 20 Service Desk Practical Capstone.
 
 [View Phase 01 Documentation](01-active-directory-help-desk/README.md)
 
 ### Exercise Progress
 
-| Day | Exercise | Status | Documentation |
-|---|---|---|---|
-| 01 | Active Directory Baseline and Identity Inventory | Completed | [Day 01](01-active-directory-help-desk/day-01-ad-baseline/README.md) |
-| 02 to 09 | Active Directory and Help Desk Exercises | Not started | Pending |
-| 10 | Password Resets & Account Unlocks | Not started | Pending |
-| 11 to 19 | Remaining Help Desk Exercises | Not started | Pending |
-| 20 | Active Directory and Help Desk Capstone | Not started | Pending |
+| Day | Exercise | Status |
+|---|---|---|
+| 01 | Active Directory Baseline | Completed |
+| 02 | Active Directory Identity Inventory and Account Verification | Completed |
+| 03 | Domain Controller Services and DNS Verification | Completed |
+| 04 | DNS & Domain Functionality | Completed |
+| 05 | Forests, Domains & Organizational Units | Completed |
+| 06 | Users, Security Groups & Access Design | Completed |
+| 07 | Create OUs & Security Groups | Completed |
+| 08 | Create Planned Enterprise User Accounts | Completed |
+| 09 | Failed and Successful Logon Investigation | Completed |
+| 10 | Password Resets & Account Unlocks | Completed with documented limitation |
+| 11 | Employee Offboarding & Account Disablement | Completed |
+| 12 | Troubleshoot Domain Login Failures | Next |
+| 13 | Create and Apply Group Policy Objects | Not started |
+| 14 | Password Policies & Account Lockout | Not started |
+| 15 | Departmental Shared Folder | Not started |
+| 16 | NTFS Permissions & Group Based Access | Not started |
+| 17 | DNS & Network Troubleshooting | Not started |
+| 18 | Authentication & GPO Troubleshooting | Not started |
+| 19 | Help Desk Ticket Simulations | Not started |
+| 20 | Service Desk Practical Capstone | Not started |
 
-Individual documentation links will be added only after the corresponding exercises and repository paths have been verified.
+### Selected Exercise Documentation
+
+- [Day 01: Active Directory Baseline](01-active-directory-help-desk/day-01-ad-baseline/README.md)
+- [Day 09: Failed and Successful Logon Investigation](01-active-directory-help-desk/day-09-failed-successful-logon-investigation/README.md)
+- [Day 10: Password Resets & Account Unlocks](01-active-directory-help-desk/day-10-password-resets-account-unlocks/README.md)
+
+Additional individual documentation links will be included after their repository paths have been verified.
+
+### Practical Milestones Achieved
+
+#### Active Directory Infrastructure and Identity Administration
+
+- Established the Active Directory lab baseline.
+- Reviewed existing user and computer identities.
+- Investigated domain controller services and DNS functionality.
+- Examined forests, domains, and organizational units.
+- Designed user and security group structures.
+- Created departmental organizational units and security groups.
+
+#### Enterprise Employee Provisioning
+
+Created and verified three departmental employee accounts:
+
+| Employee | Department |
+|---|---|
+| Sarah Mitchell | Finance |
+| John Smith | HumanResources |
+| Michael Johnson | Operations |
+
+Verified departmental account placement, intended group memberships, mandatory first-logon password changes, and successful interactive Windows sign-ins.
+
+Corrected an Operations group membership discrepancy during the provisioning exercise.
+
+The original cause of the discrepancy was not established.
+
+Departmental resource authorization was not tested during this exercise.
+
+#### Authentication Investigation
+
+Investigated Windows Security Event IDs 4625 and 4624.
+
+Verified an incorrect-password authentication failure followed eight seconds later by a successful cached interactive logon for the same employee account.
+
+Distinguished interactive, cached interactive, and SYSTEM service logon contexts.
+
+The observed sequence was classified as expected controlled lab activity.
+
+No brute-force attack or credential compromise was established.
+
+#### Password Recovery and Account Lockout Assessment
+
+Successfully performed an administrative password reset for an existing employee account.
+
+Verified:
+
+- Administrative password reset confirmation.
+- Mandatory password-change enforcement.
+- Successful employee password change.
+- Successful Windows client sign-in.
+- Existing account lockout state.
+- Default Domain Policy lockout configuration.
+- Resultant fine-grained password policy query.
+
+**Documented limitation:** An actual administrative account unlock was not performed. The account was already unlocked, and the inspected account lockout threshold was zero.
+
+The existing domain security configuration was preserved.
+
+#### Employee Offboarding and Account Disablement
+
+Investigated the account disablement workflow using an existing departmental employee account.
+
+Verified:
+
+- Active Directory account disablement.
+- Disabled account state.
+- Windows Security Event ID 4725.
+- Rejected subsequent client sign-in.
+
+The exercise demonstrated account disablement and authentication restriction within the controlled home lab.
+
+It does not represent a complete production employee offboarding process.
 
 ---
 
@@ -197,7 +317,7 @@ Focus on:
 
 ### MSSP Operational Competencies
 
-Four practical competencies are incorporated into the existing exercises.
+The following operational practices are incorporated into the existing exercises.
 
 **1. Customer-Facing Incident Reporting**
 
@@ -333,7 +453,7 @@ Each completed exercise includes:
 - A practical technical README
 - Selected genuine home lab screenshots
 - Professionally named evidence files
-- Investigation notes using a Master Station Log
+- Structured investigation notes
 - Verified observations and interpretations
 - Relevant evidence gaps and limitations
 - An evidence-based outcome
@@ -341,7 +461,20 @@ Each completed exercise includes:
 
 Screenshots are embedded directly into the daily README.
 
+Investigation notes provide technical reasoning, findings, limitations, disposition, and analyst handover.
+
 Evidence must come from actual exercises, not generated representations of completed lab activity.
+
+### Daily Documentation Structure
+
+Each exercise follows a consistent repository structure:
+
+    day-NN-exercise-name/
+    ├── README.md
+    ├── investigation-notes.md
+    └── evidence/
+        ├── README.md
+        └── Original lab screenshots
 
 ### Evidence Integrity Rules
 
@@ -351,6 +484,13 @@ Evidence must come from actual exercises, not generated representations of compl
 - No simulated exercise presented as production SOC experience
 - No planned tool integration described as operational without verification
 - No completed day marked without supporting evidence
+- No untested activity represented as successfully demonstrated
+
+### Practical Exercise Discipline
+
+Each daily practical exercise is limited to one hour, prioritizing essential hands-on activities, meaningful verification, and relevant evidence.
+
+Existing infrastructure and completed exercises are reused rather than unnecessarily recreated.
 
 ---
 
@@ -375,23 +515,36 @@ The following matrix tracks practical competency development across the existing
 
 Competency statuses will be updated as supporting evidence becomes available.
 
+The completed Active Directory exercises provide foundational identity administration and investigation skills but do not independently establish the four MSSP competencies.
+
 ---
 
-## Project Progress
+## Current Verified Skills
 
-**Completed:** 9 of 90 days
+Based on the completed exercises through Day 11:
 
-**Current phase:** Phase 01, Active Directory and Help Desk
+| Skill | Current Assessment |
+|---|---|
+| Active Directory baseline verification | Demonstrated |
+| Identity and account inventory | Demonstrated |
+| Domain controller services and DNS verification | Demonstrated |
+| Organizational unit administration | Demonstrated |
+| Security group administration | Demonstrated |
+| Employee account provisioning | Demonstrated |
+| Group membership verification | Demonstrated |
+| Interactive domain account authentication | Demonstrated |
+| Windows authentication event analysis | Demonstrated |
+| Administrative password reset | Demonstrated |
+| Forced password-change verification | Demonstrated |
+| Account lockout policy assessment | Demonstrated |
+| Administrative account unlock | Not yet tested |
+| Employee account disablement | Demonstrated |
+| Disabled account authentication restriction | Demonstrated |
+| Production employee offboarding | Not yet tested |
 
-**Latest completed exercise:** Day 09
+These assessments apply only to the documented home lab exercises.
 
-**Current exercise:** Day 10, Password Resets & Account Unlocks
-
-**Next milestone:** Day 20 Active Directory and Help Desk Capstone
-
-**Overall status:** In progress
-
-Progress is updated only after each practical exercise has been completed, verified, and documented.
+They do not establish professional production experience.
 
 ---
 
@@ -414,6 +567,28 @@ These are intended learning outcomes, not claims that every competency has alrea
 
 ---
 
+## Current Checkpoint
+
+**Completed:** 11 of 90 days
+
+**Overall progress:** 12.2%
+
+**Current phase:** Phase 01, Active Directory and Help Desk
+
+**Phase progress:** 55%
+
+**Latest completed exercise:** Day 11 | Employee Offboarding & Account Disablement
+
+**Next exercise:** Day 12 | Troubleshoot Domain Login Failures
+
+**Next milestone:** Day 20 Service Desk Practical Capstone
+
+**Overall status:** In progress
+
+Progress is updated only after each practical exercise has been completed, verified, and documented.
+
+---
+
 ## Author
 
 **WilliamInCyber**
@@ -425,4 +600,7 @@ Cybersecurity learner building practical skills in SOC operations, Windows secur
 ---
 
 *This repository documents an evidence-driven learning journey. All completed work is based on verified home lab exercises, and future activities are clearly identified as planned.*
+
+*90 days. Real evidence. One connected journey.*
+
   
