@@ -2,7 +2,6 @@
 
 ### Building Practical SOC Analyst Skills Through Real Home Lab Investigations
 
-**By WilliamInCyber**
 
 ## Project Overview
 
