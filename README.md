@@ -1,142 +1,63 @@
-
 # 90 Days of SOC Tier 1 and Tier 2 Mastery
 
-### Building Practical SOC Analyst Skills Through Real Home Lab Investigations
+A 90 day hands on home lab program developing practical skills in Active Directory, Windows security investigations, Splunk, Wazuh, DFIR and Detection Engineering.
 
-## Project Overview
+**Career direction:** Remote MSSP SOC Tier 1 Analyst, progressing to Tier 2 and Detection Engineering.
 
-A 90-day hands-on cybersecurity project focused on Active Directory administration, Windows security, SIEM investigations, incident response, and Detection Engineering.
+All work is supported by genuine home lab evidence. This program does not represent professional SOC or MSSP experience.
 
-The project incorporates simulated MSSP workflows, evidence-based investigations, and practical analyst documentation.
+**Lab:** Proxmox VE, Windows Server 2022 (DC01), Windows 11, corp.local, Splunk, Wazuh, Sysmon, Suricata and Kali Linux.
 
-**Career direction:** Remote SOC Tier 1 Analyst, progressing toward Tier 2 and Detection Engineering.
+## Progress
 
-All completed exercises are supported by genuine home lab evidence. This project does not represent professional SOC or MSSP employment experience.
+**12 of 90 days completed (13.3%).**
 
-## Project Progress
+Phase 01 in progress. Day 13 is on hold until the historical portfolio audit is complete.
 
-| Metric | Status |
-|---|---|
-| Completed | 11 of 90 days |
-| Overall progress | 12.2% |
-| Current phase | Active Directory & Help Desk |
-| Phase progress | 11 of 20 days |
-| Next exercise | Day 12 |
-| Capstones completed | 0 of 7 |
-| Status | In progress |
-
-## Home Lab
-
-| Component | Technology |
-|---|---|
-| Virtualization | Proxmox VE |
-| Domain Controller | Windows Server 2022 |
-| Endpoint | Windows 11 |
-| Domain | corp.local |
-| SIEM | Splunk Enterprise |
-| Security Monitoring | Wazuh |
-| Endpoint Telemetry | Windows Event Logs, Sysmon, PowerShell |
-| Network Analysis | Wireshark, Suricata |
-| Attack Simulation | Kali Linux |
-
-Tools are introduced when required. Planned integrations are not presented as operational.
-
-## 90-Day Roadmap
+## Roadmap
 
 | Phase | Days | Focus | Status |
 |---|---|---|---|
-| 01 | 01–20 | Active Directory & Help Desk | In progress |
-| 02 | 21–35 | Windows Endpoint Security | Not started |
-| 03 | 36–45 | Splunk Investigation Mastery | Not started |
-| 04 | 46–55 | Wazuh Monitoring & Rule Validation | Not started |
-| 05 | 56–70 | Joint SOC x DFIR Investigations | Not started |
-| 06 | 71–85 | Detection Engineering | Not started |
-| 07 | 86–90 | Operation CORP | Not started |
+| 01 | 01 to 20 | [Active Directory & Help Desk](01-active-directory-help-desk/README.md) | In progress |
+| 02 | 21 to 35 | Windows Security Investigations | Not started |
+| 03 | 36 to 45 | Splunk Investigations | Not started |
+| 04 | 46 to 55 | Wazuh Investigations | Not started |
+| 05 | 56 to 70 | Joint SOC x DFIR Investigations | Not started |
+| 06 | 71 to 85 | Detection Engineering | Not started |
+| 07 | 86 to 90 | Operation CORP | Not started |
 
 **Capstones:** Days 20, 35, 45, 55, 70, 85 and 90.
 
-## Phase 01 | Active Directory & Help Desk
+## MSSP Competency Matrix
 
-[View Phase 01 Documentation](01-active-directory-help-desk/README.md)
-
-| Day | Exercise | Status |
+| Competency | Planned days | Evidence status |
 |---|---|---|
-| 01 | Active Directory Baseline | Completed |
-| 02 | Active Directory Identity Inventory and Account Verification | Completed |
-| 03 | Domain Controller Services and DNS Verification | Completed |
-| 04 | DNS & Domain Functionality | Completed |
-| 05 | Forests, Domains & Organizational Units | Completed |
-| 06 | Users, Security Groups & Access Design | Completed |
-| 07 | Create OUs & Security Groups | Completed |
-| 08 | Create Planned Enterprise User Accounts | Completed |
-| 09 | Failed and Successful Logon Investigation | Completed |
-| 10 | Password Resets & Account Unlocks | Completed* |
-| 11 | Employee Offboarding & Account Disablement | Completed |
-| 12 | Troubleshoot Domain Login Failures | Next |
-| 13 | Create and Apply Group Policy Objects | Pending |
-| 14 | Password Policies & Account Lockout | Pending |
-| 15 | Departmental Shared Folder | Pending |
-| 16 | NTFS Permissions & Group Based Access | Pending |
-| 17 | DNS & Network Troubleshooting | Pending |
-| 18 | Authentication & GPO Troubleshooting | Pending |
-| 19 | Help Desk Ticket Simulations | Pending |
-| 20 | Service Desk Practical Capstone | Pending |
+| Enterprise EDR investigation reasoning | 21 to 35 | Not yet tested |
+| Customer facing incident reporting | 56 to 70 | Not yet tested |
+| Simulated multi customer case handling | 56 to 70 | Not yet tested |
+| Simulated SLA management | 56 to 70 | Not yet tested |
+| Operational detection impact | 71 to 85 | Not yet tested |
+| Blind SOC shift assessment | 86 to 90 | Not yet tested |
 
-*Day 10: Password recovery verified. Actual account unlock not demonstrated.*
+Competencies are assessed using genuine lab evidence and classified as Demonstrated, Partially demonstrated or Not yet tested.
 
-## Investigation Methodology
+## Audit Status
 
-**Baseline → Controlled Activity → Telemetry → Triage → Investigation → Correlation → Disposition → Documentation → Detection Review**
-
-Analyst reasoning follows:
-
-**Observation → Interpretation → Correlation → Initial Disposition → Why**
-
-## MSSP Competency Evidence Matrix
-
-| Competency | Planned Days | Status |
-|---|---|---|
-| Enterprise EDR investigation reasoning | 21–35 | Not yet tested |
-| Customer-facing incident reporting | 56–70 | Not yet tested |
-| Multi-customer case handling | 56–70 | Not yet tested |
-| Simulated SLA management | 56–70 | Not yet tested |
-
-Customer case handling uses fictional CORP-A and CORP-B records.
-
-### Simulated SLA Targets
-
-| Severity | Acknowledgment Target |
+| Day | Audit |
 |---|---|
-| Critical | 15 minutes |
-| High | 30 minutes |
-| Medium | 2 hours |
-| Low | 8 hours |
+| [01](01-active-directory-help-desk/day-01-ad-baseline/) | Audited 2026-12-09, minor corrections applied |
+| 02 to 10 | Pending |
+| 11 to 12 | Pending, documentation not yet on GitHub |
 
-Operational detection impact is assessed during Days 71–85.
+## Daily Folder Standard
 
-MSSP competencies are assessed during the final Operation CORP blind-shift simulation.
+- **README.md:** Concise recruiter facing overview.
+- **investigation.txt** or **technical-record.txt:** Plain text technical record, including evidence references, findings and limitations.
+- **evidence/:** Genuine screenshots and relevant technical artifacts. Minimum 3 screenshots, typically 3 to 6, with no fixed maximum.
 
-## Documentation Standards
-
-Each exercise includes:
-
-- Technical README
-- Investigation notes
-- Genuine lab screenshots
-- Evidence register
-- Verified findings and limitations
-- Final disposition and next action
-
-Daily practical exercises are limited to one hour.
-
-No fabricated evidence, exposed credentials, unsupported detection claims, or simulated professional experience.
-
-
-SOC Investigations | Detection Engineering
+Every verified technical claim must have supporting evidence.
 
 [GitHub Profile](https://github.com/WiLL75G)
-
----
 
 *90 days. Real evidence. One connected journey.*
 
