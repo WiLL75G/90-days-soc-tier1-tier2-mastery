@@ -1,293 +1,70 @@
-
 # Day 10 | Password Resets & Account Unlocks
 
-**Project:** 90 Days of SOC Tier 1 & Tier 2 Mastery
+## Overview
 
-**Phase:** 01 Active Directory & Help Desk
+Investigated Active Directory account access restoration for CORP\jsmith using ADUC, Group Policy Management and PowerShell.
 
-**Status:** Hands-on complete with documented limitation
+The exercise focused on password recovery, client authentication and account lockout policy verification.
 
-**Lab domain:** `corp.local`
+## Technical Activities
 
-## Objective
-
-Investigate Active Directory account access restoration through administrative password resets, account lockout verification, and client-side authentication testing.
-
-Verify the existing account lockout policy and determine whether an administrative account unlock is necessary.
-
-Distinguish successful administrative actions from verified user access restoration.
-
-## Lab Environment
-
-| Component | Configuration |
-| --- | --- |
-| Hypervisor | Proxmox VE |
-| Domain controller | DC01 |
-| Server OS | Windows Server 2022 |
-| Domain | `corp.local` |
-| Endpoint | WIN11-CLIENT |
-| Client OS | Windows 11 |
-| Employee | John Smith |
-| Test account | `CORP\jsmith` |
-| Department | HumanResources |
-| Security group | `GG_HR_Users` |
-| Administrative tools | ADUC, Group Policy Management, PowerShell |
-
-## Practical Work Performed
-
-### 1. Existing Employee Account Verification
-
-Reused the John Smith employee account created during Day 08 and investigated during Day 09.
-
-Verified the account's existing lockout state on DC01.
-
-**Observed result:** The account was already unlocked.
-
-No administrative account unlock was required at this stage.
-
-### 2. Administrative Password Reset
-
-Used Active Directory Users and Computers to reset the password for John Smith.
-
-Configured the account to require a password change at the next logon.
-
-Active Directory displayed a successful password reset confirmation.
-
-**Verified results:**
-
-- Administrative password reset completed successfully.
-- The existing employee account was retained.
-- The next-logon password change requirement was configured.
-
-The administrative confirmation established that the reset operation succeeded.
-
-It did not independently establish that the employee could successfully sign in.
-
-### 3. Forced Password Change Verification
-
-Attempted to sign in to the Windows 11 client using the employee account and its reset password.
-
-Windows required the employee to change the password before completing sign-in.
-
-**Observed result:** The configured password-change requirement was enforced.
-
-This demonstrated that the account recovery workflow required the employee to establish a new password.
-
-### 4. Client-Side Access Restoration
-
-Completed the required password-change workflow.
-
-Windows displayed a successful password-change confirmation.
-
-John Smith subsequently reached the Windows desktop.
-
-| Verification | Result |
-| --- | --- |
-| Administrative password reset | Successful |
-| Forced password change | Enforced |
-| Employee password change | Successful |
-| Interactive Windows sign-in | Successful |
-| Client access restoration | Verified |
-
-The client-side test established that the password reset was followed by successful interactive authentication.
-
-### 5. Account Lockout Policy Investigation
-
-Inspected the account lockout configuration within the Default Domain Policy.
-
-| Policy Setting | Observed Value |
-| --- | --- |
-| Account lockout threshold | 0 invalid logon attempts |
-| Automatic account lockout under this policy | Disabled |
-
-An account lockout threshold of zero means that accounts governed by this policy are not automatically locked because of invalid logon attempts.
-
-The existing policy configuration was preserved.
-
-No domain-wide security policy changes were made solely to generate account lockout evidence.
-
-### 6. Fine-Grained Password Policy Verification
-
-Queried the resultant fine-grained password policy for the employee account using PowerShell.
-
-The query completed without returning a policy object.
-
-**Interpretation:**
-
-No resultant fine-grained password policy was returned for the investigated account.
-
-This finding was considered alongside the observed Default Domain Policy configuration.
-
-The investigation did not establish that a separate fine-grained policy was governing the employee's account lockout behavior.
-
-### 7. Account Unlock Assessment
-
-The employee account was already unlocked.
-
-The inspected account lockout threshold was zero, and the resultant fine-grained password policy query did not return a policy object.
-
-Based on these findings, an actual administrative account unlock was not performed.
-
-| Activity | Result |
-| --- | --- |
-| Existing lockout state verification | Completed |
-| Account lockout policy inspection | Completed |
-| Fine-grained password policy query | Completed |
-| Controlled account lockout | Not demonstrated |
-| Administrative account unlock | Not performed |
-
-The absence of an actual unlock is an explicit limitation of Day 10.
-
-No account lockout or unlock confirmation was fabricated.
-
-### 8. SOC Investigation Reasoning
-
-**Observation:** The employee account was already unlocked. The administrative password reset succeeded, and the employee completed the required password change and interactive sign-in.
-
-**Interpretation:** The observed recovery workflow was consistent with successful password reset and client access restoration.
-
-**Correlation:** Compared the administrative reset confirmation, client password-change behavior, successful sign-in, account lockout state, and inspected policy configuration.
-
-**Initial disposition:** Expected authorized account administration.
-
-**Why:** The documented results supported successful password recovery without requiring an administrative account unlock.
-
-No evidence established malicious activity.
+- Inspected the existing account lockout state.
+- Performed an administrative password reset.
+- Configured mandatory password change at next logon.
+- Tested client authentication on WIN11-CLIENT.
+- Inspected the Default Domain Policy account lockout threshold.
+- Queried the resultant fine-grained password policy.
 
 ## Evidence
 
-All screenshots below were collected from my actual Active Directory home lab during Day 10.
+### 01. Administrative Password Reset
 
-### Evidence 01: Administrative Password Reset Confirmation
+![Password reset confirmation](evidence/day-10-01-password-reset-confirmation.png)
 
-![Administrative password reset confirmation](evidence/day-10-01-password-reset-confirmation.png)
+Active Directory confirmed successful password reset.
 
-**Observation:** Active Directory displayed a successful password reset confirmation.
+### 02. Forced Password Change
 
-This established that the administrative reset operation completed.
+![Forced password change](evidence/day-10-02-forced-password-change.png)
 
-### Evidence 02: Forced Password Change
+Windows enforced the password change requirement.
 
-![Windows forced password change prompt](evidence/day-10-02-forced-password-change.png)
+### 03. Password Change Confirmation
 
-**Observation:** Windows required the employee to change the password before completing sign-in.
+![Password change confirmation](evidence/day-10-03-password-change-confirmation.png)
 
-This supported verification of the configured next-logon password-change requirement.
+Windows confirmed successful employee password change.
 
-### Evidence 03: Password Change Confirmation
+### 04. Account Lockout Policy
 
-![Windows password change confirmation](evidence/day-10-03-password-change-confirmation.png)
+![Account lockout policy](evidence/day-10-04-account-lockout-policy.png)
 
-**Observation:** Windows displayed a successful password-change confirmation.
+Account lockout threshold configured as zero invalid logon attempts.
 
-The subsequent desktop session was verified during the documented lab activity.
+### 05. Resultant Password Policy
 
-### Evidence 04: Account Lockout Policy
+![Resultant password policy](evidence/day-10-05-resultant-password-policy.png)
 
-![Default Domain Policy account lockout configuration](evidence/day-10-04-account-lockout-policy.png)
+No resultant fine-grained password policy object returned.
 
-**Observation:** The inspected account lockout threshold was configured as zero invalid logon attempts.
+## Verified Outcome
 
-Automatic account lockout was disabled under the inspected policy.
+Completed administrative password recovery and verified password change enforcement.
 
-### Evidence 05: Resultant Fine-Grained Password Policy
+Successful desktop access was recorded in the original lab activity.
 
-![Resultant fine-grained password policy query](evidence/day-10-05-resultant-password-policy.png)
+The account was already unlocked. An actual account lockout or administrative unlock was not demonstrated.
 
-**Observation:** The PowerShell query completed without returning a resultant fine-grained password policy object for the investigated account.
+Existing domain security policies were preserved.
 
-## SOC Analyst Relevance
+## Competencies Demonstrated
 
-Password resets and account lockouts are common identity administration activities that can also provide important context during security investigations.
+- Active Directory password administration
+- Account recovery troubleshooting
+- Password change verification
+- Account lockout policy analysis
+- Fine-grained password policy assessment
 
-This exercise demonstrated practical skills in:
+## Supporting Documentation
 
-- Active Directory account administration.
-- Administrative password reset procedures.
-- Forced password-change enforcement.
-- Client-side authentication verification.
-- Account lockout state verification.
-- Domain security policy inspection.
-- Fine-grained password policy assessment.
-- Evidence-based investigation reasoning.
-
-An administrative password reset confirmation alone does not establish successful user access restoration.
-
-Client-side verification provides additional evidence that the recovery workflow completed.
-
-### Relevant Windows Security Events
-
-| Event ID | Investigation Relevance |
-| --- | --- |
-| 4723 | Attempt to change an account password |
-| 4724 | Attempt to reset an account password |
-| 4740 | Account locked out |
-| 4767 | Account unlocked |
-| 4624 | Successful logon |
-| 4625 | Failed logon |
-
-These event IDs are references for future investigations.
-
-Event-level correlation of the password reset and subsequent authentication was not performed during Day 10.
-
-No SIEM detection or security alert is claimed.
-
-## Observations and Limitations
-
-**Observed:**
-
-- Existing employee account identified.
-- Account reported unlocked on DC01.
-- Administrative password reset completed successfully.
-- Mandatory password change enforced.
-- Employee password change completed successfully.
-- John Smith reached the Windows desktop.
-- Default Domain Policy inspected.
-- Account lockout threshold observed as zero.
-- Resultant fine-grained password policy query returned no policy object.
-- Existing domain security configuration preserved.
-
-**Not yet verified:**
-
-- Actual account lockout.
-- Administrative account unlock.
-- Controlled lockout through failed sign-in attempts.
-- Event-level password reset correlation.
-- SIEM ingestion and detection validation.
-- Production help desk ticket handling.
-- Independent production identity verification.
-- Multi-domain-controller authentication testing.
-
-The account unlock procedure was not demonstrated because the account was already unlocked and the inspected policy did not enable automatic lockout.
-
-No domain-wide policy changes were made to manufacture an account unlock scenario.
-
-## Outcome
-
-Successfully completed the administrative password reset and verified client-side access restoration for `CORP\jsmith`.
-
-Inspected the existing account lockout configuration and assessed the resultant fine-grained password policy.
-
-**Administrative password reset:** Successful.
-
-**Forced password change:** Successful.
-
-**Client authentication:** Successful.
-
-**Account lockout policy assessment:** Completed.
-
-**Administrative account unlock:** Not demonstrated.
-
-**Final disposition:** Expected authorized account administration.
-
-**Confirmed security incident:** None.
-
-Day 10 was completed with the account unlock limitation explicitly documented.
-
-The exercise reinforced the importance of verifying administrative outcomes and understanding existing security policies before performing account recovery actions.
-
-## Next Exercise
-
-**Day 11 | Employee Offboarding**
-
-Continue the approved Active Directory roadmap by investigating employee account disablement and verifying the resulting authentication restrictions.
+[Investigation Notes](investigation-notes.md)
