@@ -1,214 +1,74 @@
+# Day 09 | Failed and Successful Logon Investigation
 
-# Day 09 | Investigation Notes
+**Activity:** Authentication event analysis and correlation  
+**Environment:** WIN11-CLIENT, Windows 11, corp.local  
+**Account:** CORP\jsmith  
+**Tools:** Windows Event Viewer  
+**Log Source:** Windows Security
 
-**Project:** 90 Days of SOC Tier 1 & Tier 2 Mastery
+## 1. Objective
 
-**Phase:** 01 Active Directory & Help Desk
+Investigate failed and successful authentication events associated with an existing employee account and determine whether the recorded activity matches the controlled lab exercise.
 
-**Exercise:** Failed and Successful Logon Investigation
+## 2. Technical Actions
 
-**Status:** Hands-on complete
+- Examined Security log access restrictions.
+- Accessed the Security log through an elevated administrator session.
+- Filtered Event IDs 4625 and 4624.
+- Inspected authentication failure codes and logon types.
+- Correlated employee authentication events.
+- Excluded unrelated SYSTEM service activity.
 
-**Domain:** `corp.local`
+## 3. Verified Findings
 
-**Investigation type:** Authentication event analysis and correlation
+Recorded event date: 2026-10-22.
 
-## 1. Investigation Objective
+| Event Time | Event ID | Account | Logon Type |
+|---|---|---|---|
+| 03:29:46 | 4625 | CORP\jsmith | 2 |
+| 03:29:54 | 4624 | CORP\jsmith | 11 |
+| 03:49:44 | 4624 | NT AUTHORITY\SYSTEM | 5 |
 
-Investigate failed and successful authentication events associated with an existing Active Directory employee account.
+| Attribute | Recorded Value |
+|---|---|
+| Failure status | 0xC000006D |
+| Failure substatus | 0xC000006A |
+| Failure source address | 127.0.0.1 |
+| Successful logon ID | 0x1ACC865 |
+| Correlation interval | 8 seconds |
 
-Determine whether the recorded activity matches the controlled authentication exercise.
+Four failed logon records appeared. One was investigated in detail.
 
-This was an authorized home-lab exercise, not a production security incident.
+## 4. Analyst Assessment
 
-## 2. Environment and Scope
+The incorrect password failure was followed by successful cached interactive authentication for the same account and endpoint.
 
-| Component | Details |
-| --- | --- |
-| Hypervisor | Proxmox VE |
-| Domain controller | DC01 |
-| Server OS | Windows Server 2022 |
-| Domain | `corp.local` |
-| Endpoint | WIN11-CLIENT |
-| Target account | `CORP\jsmith` |
-| Investigation tool | Windows Event Viewer |
-| Log source | Windows Security |
+The SYSTEM event was excluded because its account identity and service logon context differed.
 
-## 3. Initial Baseline
+The correlated sequence matched controlled lab activity. T1110 and T1078 were not established as adversary activity.
 
-The employee account was created and successfully tested during Day 08.
+## 5. Evidence Gaps
 
-Success and Failure logon auditing was verified.
+- Three additional failed logon records were not investigated.
+- Audit configuration lacks dedicated referenced evidence.
+- The access denied screenshot does not independently identify the user.
+- Domain controller availability, Kerberos activity and SIEM detection were not validated.
 
-Standard user access to the Security log was restricted.
+## 6. Disposition
 
-An elevated administrator session was used for event inspection.
+Expected authorized authentication activity. No security incident or credential compromise established.
 
-## 4. Investigation Hypotheses
+No remediation required.
 
-### Hypothesis 1: Failed Authentication
+## 7. Analyst Handover
 
-The failed logon may represent an incorrect password entered during the controlled exercise.
+Preserve existing accounts and privilege restrictions.
 
-### Hypothesis 2: Successful Authentication
+Correlate future authentication failures with endpoint and domain controller telemetry before concluding brute force or account compromise.
 
-The subsequent successful logon may belong to the same employee account.
+Cached authentication alone does not establish domain controller unavailability.
 
-### Hypothesis 3: Authentication Context
+## 8. Next Action
 
-Different logon types and account identities may distinguish employee authentication from unrelated system activity.
-
-## 5. Investigation Timeline
-
-| Local Event Time | Event ID | Account | Logon Type |
-| --- | --- | --- | --- |
-| 03:29:46 | 4625 | `CORP\jsmith` | 2 |
-| 03:29:54 | 4624 | `CORP\jsmith` | 11 |
-| 03:49:44 | 4624 | `NT AUTHORITY\SYSTEM` | 5 |
-
-**Date:** 2026-10-22
-
-### Activity 01: Security Log Access
-
-Standard user access was denied.
-
-Elevated administrator access was successful.
-
-### Activity 02: Failed Logon Analysis
-
-Filtered Event ID 4625 and observed four failed logon records.
-
-The selected employee event contained substatus `0xC000006A`, indicating an incorrect password.
-
-### Activity 03: Successful Logon Analysis
-
-Identified Event ID 4624 for `CORP\jsmith` with Logon Type 11, indicating cached interactive authentication.
-
-### Activity 04: Service Logon Differentiation
-
-Identified an unrelated SYSTEM service logon using Logon Type 5.
-
-Excluded it from the employee authentication correlation.
-
-## 6. Key Finding: Failed and Successful Authentication
-
-**Finding ID:** `DAY09-F01`
-
-**Affected identity:** `CORP\jsmith`
-
-**Failure status:** `0xC000006D`
-
-**Failure substatus:** `0xC000006A`
-
-**Source address:** `127.0.0.1`
-
-**Successful logon ID:** `0x1ACC865`
-
-**Correlation interval:** 8 seconds.
-
-The investigated failed logon was followed by successful cached interactive authentication for the same account and endpoint.
-
-## 7. Observation, Interpretation, Correlation, Disposition, Why
-
-### Observation
-
-A failed interactive logon was followed eight seconds later by a successful cached interactive logon.
-
-### Interpretation
-
-The failure indicated an incorrect password.
-
-The subsequent event indicated successful cached authentication.
-
-### Correlation
-
-Compared account identity, endpoint, timestamps, logon types, and authentication results.
-
-### Initial Disposition
-
-Expected controlled lab activity.
-
-### Why
-
-The observed events aligned with the documented authentication exercise.
-
-No supporting evidence established malicious activity.
-
-## 8. SOC Detection and Investigation Relevance
-
-| Event ID | Investigation Relevance |
-| --- | --- |
-| 4625 | Failed logon |
-| 4624 | Successful logon |
-| 4740 | Account lockout |
-| 4768 | Kerberos authentication ticket requested |
-| 4771 | Kerberos pre-authentication failure |
-
-Events 4624 and 4625 were investigated.
-
-The remaining event IDs are future investigation references and were not validated during Day 09.
-
-MITRE ATT&CK T1110 and T1078 remain relevant investigation considerations, not confirmed detections.
-
-## 9. Authentication Versus Authorization
-
-The employee successfully authenticated but could not access the protected Windows Security log.
-
-Successful authentication did not establish administrative authorization.
-
-Existing privilege restrictions were preserved.
-
-## 10. Evidence Reviewed
-
-- Security log access restriction.
-- Filtered failed logon records.
-- Incorrect-password authentication failure.
-- SYSTEM service authentication.
-- Successful cached interactive authentication.
-
-Original evidence is maintained separately.
-
-## 11. Evidence Gaps and Limitations
-
-**Verified:**
-
-- Security log access restrictions.
-- Success and Failure logon auditing.
-- Failed and successful employee authentication.
-- Eight-second event correlation.
-- Service logon differentiation.
-
-**Not verified:**
-
-- Domain controller availability.
-- Kerberos event correlation.
-- Complete account authentication history.
-- SIEM detection or alert generation.
-
-Cached interactive authentication alone does not establish a domain controller outage.
-
-## 12. Final Investigation Disposition
-
-**Classification:** Authorized authentication exercise.
-
-**Result:** Completed.
-
-**Confirmed malicious activity:** None.
-
-**Confirmed security incident:** None.
-
-**Remediation required:** No.
-
-The investigated authentication events were consistent with expected lab activity.
-
-## 13. Analyst Handoff
-
-1. Preserve the original authentication evidence.
-2. Maintain existing employee accounts and auditing settings.
-3. Preserve standard user privilege restrictions.
-4. Avoid unsupported conclusions about brute force or account compromise.
-5. Continue with the approved account access restoration exercise.
-
-**Next exercise:** Day 10 | Password Resets & Account Unlocks.
-
+Continue with Day 10: Password Resets & Account Unlocks.
 
