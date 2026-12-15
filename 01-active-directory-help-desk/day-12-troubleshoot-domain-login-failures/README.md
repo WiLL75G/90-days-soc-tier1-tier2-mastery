@@ -1,27 +1,22 @@
 
-# Day 12 — Troubleshoot Domain Login Failures
-
-**Project:** 90 Days of SOC Tier 1 & Tier 2 Mastery  
-**Phase:** 01 — Active Directory & Help Desk  
-**Environment:** CORP Active Directory Lab  
-**Status:** Completed
+# Day 12 | Troubleshoot Domain Login Failures
 
 ## Overview
 
 Investigated a broken computer secure channel between WIN11-CLIENT and the corp.local domain.
 
-Although the workstation successfully discovered DC01, its secure channel verification failed. I repaired the trust relationship, independently verified the result, and correlated successful Kerberos authentication with domain controller security telemetry.
+Although the workstation successfully discovered DC01, the secure channel verification failed. I repaired the trust relationship, independently validated the repair, and correlated successful Kerberos authentication with domain controller security telemetry.
 
 ## Technical Activities
 
 - Verified local workstation access and network configuration.
 - Confirmed successful domain controller discovery.
-- Identified and confirmed a broken computer secure channel.
+- Identified and confirmed the broken computer secure channel.
 - Repaired the secure channel using PowerShell.
-- Independently validated the repair.
+- Independently validated the remediation.
 - Verified alternate domain user authentication.
 - Examined Kerberos Ticket Granting Ticket evidence.
-- Correlated authentication activity with DC01 Security Event ID 4768.
+- Correlated workstation authentication with DC01 Security Event ID 4768.
 
 ## Evidence
 
@@ -29,7 +24,7 @@ Although the workstation successfully discovered DC01, its secure channel verifi
 
 ![Domain controller discovery](evidence/day-12-03-domain-controller-discovery.png)
 
-Confirmed that WIN11-CLIENT successfully discovered DC01.
+WIN11-CLIENT successfully discovered DC01.
 
 ### 02. Secure Channel Failure
 
@@ -41,13 +36,13 @@ The secure channel test returned `False` despite successful domain controller di
 
 ![Secure channel repair](evidence/day-12-06-secure-channel-repair.png)
 
-Repaired the computer secure channel using PowerShell.
+The PowerShell repair operation returned `True`.
 
 ### 04. Independent Repair Validation
 
 ![Secure channel validation](evidence/day-12-07-secure-channel-validation.png)
 
-An independent secure channel test returned `True`.
+An independent secure channel test returned `True`, confirming the repair.
 
 ### 05. Domain User Authentication
 
@@ -65,30 +60,27 @@ Confirmed a Kerberos Ticket Granting Ticket for `jsmith@CORP.LOCAL`.
 
 ![Kerberos Event 4768 correlation](evidence/day-12-11-kerberos-event-4768-correlation.png)
 
-Located successful Event ID 4768 on DC01, supporting the workstation authentication evidence.
+Located successful Event ID 4768 on DC01, supporting the workstation Kerberos authentication evidence.
 
 ## Verified Outcome
 
 The computer secure channel was successfully restored and independently validated.
 
-Alternate domain user authentication succeeded, with supporting Kerberos evidence from WIN11-CLIENT and DC01.
+Alternate domain user authentication succeeded, supported by correlated Kerberos evidence from WIN11-CLIENT and DC01.
 
-**Classification:** Technical Domain Trust Failure  
-**Disposition:** Successfully Remediated  
-**Underlying Cause:** Not established  
-**Malicious Activity:** Not established
+The underlying cause of the trust failure was not established. No malicious activity was identified.
 
 ## Competencies Demonstrated
 
 - Active Directory authentication troubleshooting
-- Domain controller discovery and verification
-- Computer secure channel diagnostics
-- PowerShell-based remediation
-- Kerberos authentication analysis
+- Domain controller discovery
+- Computer secure channel diagnostics and remediation
+- PowerShell troubleshooting
+- Kerberos authentication verification
 - Windows Security Event ID 4768 correlation
-- Evidence-based investigation and validation
-- Technical incident documentation
+- Cross-system evidence correlation
+- Evidence-based incident documentation
 
 ## Supporting Documentation
 
-[Investigation Notes](investigation-notes.md) — Detailed technical findings, analyst assessment, evidence correlation, limitations and handover.
+[Investigation Notes](investigation-notes.md)
