@@ -1,80 +1,73 @@
 
-# Day 13 | Create and Apply Group Policy Objects — Investigation Notes
+# Day 13 | Create and Apply Group Policy Objects
 
-## 1. Objective
+## Overview
 
-Verify the application of an existing workstation audit Group Policy Object and determine whether WIN11-CLIENT generates the expected Windows process creation telemetry.
+Investigated Group Policy application and Windows process creation auditing within the existing corp.local Active Directory environment.
 
-## 2. Technical Actions
+I verified that WIN11-CLIENT received the existing CORP-SOC-WORKSTATION-AUDIT-POLICY, confirmed the effective audit configuration, and generated controlled process activity to validate Security Event ID 4688.
 
-- Verified WIN11-CLIENT placement within the CorpOps Workstations OU.
-- Executed `gpresult /r /scope computer` and encountered Access Denied.
-- Repeated the command with administrative privileges.
-- Confirmed `CORP-SOC-WORKSTATION-AUDIT-POLICY` was applied from DC01.
-- Verified Process Creation auditing using `auditpol /get /subcategory:"Process Creation"`.
+The objective was to establish whether the applied security policy produced usable endpoint telemetry rather than relying on configuration status alone.
+
+## Technical Activities
+
+- Verified WIN11-CLIENT placement within the Workstations organizational unit.
+- Investigated an initial Access Denied error when querying computer-level Group Policy.
+- Confirmed applied Group Policy Objects using elevated PowerShell.
+- Verified Process Creation auditing was enabled for Success and Failure.
 - Generated controlled activity using `cmd.exe /c echo DAY13-AUDIT-TEST`.
-- Investigated Security Event ID 4688.
-- Correlated the recorded command line and parent-child process relationship with the controlled test.
+- Investigated Windows Security Event ID 4688.
+- Correlated the recorded process, parent process, and command line with the controlled test.
+- Classified the observed activity as authorized and benign.
 
-## 3. Verified Findings
+## Evidence
 
-| Component | Result |
-|---|---|
-| Workstation | WIN11-CLIENT |
-| Organizational Unit | CorpOps/Workstations |
-| Initial GPResult | Access Denied |
-| Elevated GPResult | Successful |
-| Workstation audit GPO | Applied |
-| Policy source | dc01.corp.local |
-| Process Creation auditing | Success and Failure |
-| Security Event ID | 4688 |
-| Account | localadmin |
-| Parent process | powershell.exe |
-| Child process | cmd.exe |
-| Command marker | DAY13-AUDIT-TEST |
-| Integrity level | High |
+### 01. Group Policy Verification Challenge
 
-The matching Event ID 4688 recorded the controlled process execution, its parent process and command line arguments.
+![Group Policy access denied](evidence/02_day-13-gpresult-access-denied.png)
 
-## 4. Analyst Assessment
+The initial `gpresult /r /scope computer` command returned Access Denied in a non-elevated session.
 
-**Observation:** The existing workstation audit GPO was applied, and Process Creation auditing was enabled.
+### 02. Applied Group Policy Objects
 
-**Interpretation:** The workstation was configured to generate process creation telemetry.
+![Applied Group Policy Objects](evidence/03_day-13-gpresult-applied-gpos.png)
 
-**Correlation:** Event ID 4688 contained the expected `powershell.exe` parent, `cmd.exe` child and `DAY13-AUDIT-TEST` command marker.
+An elevated query confirmed that WIN11-CLIENT received CORP-SOC-WORKSTATION-AUDIT-POLICY from DC01.
 
-**Initial Disposition:** Authorized benign activity.
+### 03. Effective Audit Policy
 
-**Why:** The recorded activity matched the controlled administrative test. No malicious behavior was established.
+![Process Creation audit policy](evidence/04_day-13-auditpol-process-creation.png)
 
-## 5. Evidence Gaps
+`auditpol` confirmed that Process Creation auditing was enabled for Success and Failure.
 
-- Creation of the existing audit GPO was not demonstrated.
-- Centralized SIEM ingestion was not verified.
-- Automated alert generation was not tested.
-- Detection rule effectiveness was not evaluated.
-- Other intended GPO settings were not independently validated.
+### 04. Process Creation Event Correlation
 
-The evidence confirms local process creation auditing, not end-to-end SOC detection capability.
+![Windows Security Event 4688](evidence/06_day-13-test-4688-event.png)
 
-## 6. Disposition
+Event ID 4688 recorded the controlled `cmd.exe` execution, its PowerShell parent process, and the `DAY13-AUDIT-TEST` command line.
 
-Existing workstation audit policy verified as applied.
+## Verified Outcome
 
-Effective Process Creation auditing and matching Security Event ID 4688 independently confirmed.
+The existing workstation audit policy was confirmed as applied, and the effective Process Creation audit configuration was validated.
 
-Controlled activity classified as authorized and benign. No security incident established.
+Windows Security Event ID 4688 captured the controlled process execution with the expected parent-child relationship and command line.
 
-## 7. Analyst Handover
+**Disposition:** Authorized benign activity.
 
-Preserve the existing `CORP-SOC-WORKSTATION-AUDIT-POLICY`.
+The exercise verified local process creation telemetry. Creation of the GPO itself, centralized SIEM ingestion, alert generation, and detection rule effectiveness were not independently demonstrated.
 
-WIN11-CLIENT successfully generated process creation telemetry containing the expected parent process, child process and command line.
+## Competencies Demonstrated
 
-Future detection engineering exercises should separately validate centralized log ingestion, alert generation and detection effectiveness.
+- Active Directory organizational unit verification
+- Group Policy application troubleshooting
+- Effective Windows audit policy validation
+- PowerShell-based security event investigation
+- Windows Security Event ID 4688 analysis
+- Parent-child process correlation
+- Evidence-based activity classification
+- Security telemetry validation
 
-## 8. Next Action
+## Supporting Documentation
 
-Continue with Day 14: Password Policies & Account Lockout.
+[Investigation Notes](investigation-notes.md)
 
