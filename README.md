@@ -1,3 +1,4 @@
+
 # 90 Days of SOC Tier 1 and Tier 2 Mastery
 
 A 90 day hands on home lab program developing practical skills in Active Directory, Windows security investigations, Splunk, Wazuh, DFIR and Detection Engineering.
@@ -10,9 +11,11 @@ All work is supported by genuine home lab evidence. This program does not repres
 
 ## Progress
 
-**12 of 90 days completed (13.3%).**
+**16 of 90 days completed (17.8%).**
 
-Phase 01 in progress. Day 13 is on hold until the historical portfolio audit is complete.
+Phase 01 is in progress. Days 01 to 16 are completed and documented on GitHub.
+
+**Next:** Day 17 | DNS & Network Troubleshooting.
 
 ## Roadmap
 
@@ -30,7 +33,7 @@ Phase 01 in progress. Day 13 is on hold until the historical portfolio audit is 
 
 ## MSSP Competency Matrix
 
-| Competency | Planned days | Evidence status |
+| Competency | Planned Days | Evidence Status |
 |---|---|---|
 | Enterprise EDR investigation reasoning | 21 to 35 | Not yet tested |
 | Customer facing incident reporting | 56 to 70 | Not yet tested |
@@ -39,27 +42,51 @@ Phase 01 in progress. Day 13 is on hold until the historical portfolio audit is 
 | Operational detection impact | 71 to 85 | Not yet tested |
 | Blind SOC shift assessment | 86 to 90 | Not yet tested |
 
-Competencies are assessed using genuine lab evidence and classified as Demonstrated, Partially demonstrated or Not yet tested.
+Competencies are evaluated using genuine lab evidence and classified as Demonstrated, Partially demonstrated or Not yet tested.
 
-## Audit Status
+## Documentation Status
 
-| Day | Audit |
+| Days | Documentation |
 |---|---|
-| [01](01-active-directory-help-desk/day-01-ad-baseline/) | Audited 2026-12-09, minor corrections applied |
-| 02 to 10 | Pending |
-| 11 to 12 | Pending, documentation not yet on GitHub |
+| 01 to 05 | Completed |
+| 06 to 10 | Completed |
+| 11 to 12 | Completed |
+| 13 to 16 | Completed |
+| 17 to 20 | Not started |
+
+All completed projects follow the established GitHub documentation structure.
 
 ## Daily Folder Standard
 
-- **README.md:** Concise recruiter facing overview.
-- **investigation.txt** or **technical-record.txt:** Plain text technical record, including evidence references, findings and limitations.
-- **evidence/:** Genuine screenshots and relevant technical artifacts. Minimum 3 screenshots, typically 3 to 6, with no fixed maximum.
+Each daily project contains:
 
-Every verified technical claim must have supporting evidence.
+- **README.md:** Concise recruiter facing overview with selected screenshots, verified outcomes and demonstrated competencies.
+- **investigation-notes.md:** Technical actions, verified findings, analyst assessment, evidence gaps, disposition and handover.
+- **evidence/:** Original screenshots supporting the documented findings, normally 1 to 6 selected for evidentiary value.
+
+Every technical conclusion must be supported by genuine evidence.
+
+Evidence gaps, unverified root causes and untested scenarios are documented honestly.
+
+## Portfolio Objective
+
+Demonstrate practical security operations capabilities through:
+
+- Technical investigation and troubleshooting.
+- Windows and Active Directory administration.
+- Security event analysis and correlation.
+- Evidence based decision making.
+- Independent verification of technical outcomes.
+- Clear analyst documentation and handover.
+- Honest reporting of investigation limitations.
+
+This portfolio demonstrates hands on laboratory capabilities and preparation for SOC and MSSP roles, not professional employment experience.
 
 [GitHub Profile](https://github.com/WiLL75G)
 
 *90 days. Real evidence. One connected journey.*
+
+
 
 
   
